@@ -434,6 +434,30 @@ function makeList(data, separator = '|') {
     return data.split(separator).map(item => `<li>${item.trim()}</li>`).join('');
 }
 
+// ===== Galerie d'images de la fenêtre de détails (une image à la fois) =====
+let galleryIndex = 0;
+function setGalleryIndex(i) {
+    const imgs = [document.getElementById('modal-image'), document.getElementById('modal-image2')];
+    const wrapper = document.getElementById('modal-images-wrapper');
+    const count = wrapper ? parseInt(wrapper.dataset.count || '1', 10) : 1;
+    galleryIndex = ((i % count) + count) % count;
+    imgs.forEach((img, k) => { if (img) img.classList.toggle('is-active', k === galleryIndex); });
+    document.querySelectorAll('#gallery-dots .gallery-dot').forEach((d, k) => d.classList.toggle('is-active', k === galleryIndex));
+}
+function setupGallery(hasSecond) {
+    const wrapper = document.getElementById('modal-images-wrapper');
+    if (wrapper) wrapper.dataset.count = hasSecond ? '2' : '1';
+    setGalleryIndex(0);
+}
+(function initGalleryControls() {
+    const prev = document.getElementById('gallery-prev');
+    const next = document.getElementById('gallery-next');
+    if (prev) prev.addEventListener('click', e => { e.stopPropagation(); setGalleryIndex(galleryIndex - 1); });
+    if (next) next.addEventListener('click', e => { e.stopPropagation(); setGalleryIndex(galleryIndex + 1); });
+    document.querySelectorAll('#gallery-dots .gallery-dot').forEach((d, k) =>
+        d.addEventListener('click', e => { e.stopPropagation(); setGalleryIndex(k); }));
+})();
+
 function openProjectModal(card) {
     if (!projectModal) return;
 
@@ -529,6 +553,7 @@ function openProjectModal(card) {
 
         if (modalImageCaption) modalImageCaption.textContent = imageCaption;
         imageContainer.style.display = 'block';
+        setupGallery(!!(imageUrl2 && modalImage2));
     } else if (imageContainer) {
         imageContainer.style.display = 'none';
     }

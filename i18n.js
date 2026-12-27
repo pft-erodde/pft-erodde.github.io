@@ -979,7 +979,13 @@
 "AP3.4 Authentification multi-facteurs (contexte HSH)":"AP3.4 Multi-factor authentication (HSH context)",
 "Raspberry Pi — kiosque d'affichage d'informations":"Raspberry Pi — information display kiosk",
 "Nagios — supervision de l'infrastructure réseau":"Nagios — network infrastructure monitoring",
-"Hyper-V — hyperviseur sous Windows Server":"Hyper-V — hypervisor on Windows Server"
+"Hyper-V — hyperviseur sous Windows Server":"Hyper-V — hypervisor on Windows Server",
+"Microsoft Exchange — service de messagerie":"Microsoft Exchange — messaging service",
+"VPN site à site entre des routeurs Cisco":"Site-to-site VPN between Cisco routers",
+"Nagios (supervision) et Fedora (système du serveur)":"Nagios (monitoring) and Fedora (server operating system)",
+"Veille technologique":"Tech watch",
+"Ma veille technologique":"My technology watch",
+"L'automatisation des infrastructures — Infrastructure as Code (IaC)":"Infrastructure automation — Infrastructure as Code (IaC)"
 };
     var STORE_KEY = 'lang';
     var SKIP = '.pf-admin-toolbar, .pf-modal-overlay, .pf-admin-card-controls, #typing-text, .stat-number, .lang-toggle, script, style, noscript, textarea';

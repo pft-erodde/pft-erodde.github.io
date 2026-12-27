@@ -108,6 +108,7 @@
             </li>
             <li><a href="experiences.html">Expériences</a></li>
             <li><a href="competences.html">Compétences</a></li>
+            <li><a href="veille.html">Veille technologique</a></li>
             <li><a href="qualifications-professionnelles.html">Qualifications professionnelles</a></li>
         </ul>
     </nav>
@@ -543,9 +544,15 @@
             </div>
             <div class="modal-body">
                 <div class="modal-image-container" id="modal-image-container" style="display:none;">
-                    <div class="modal-images-wrapper" id="modal-images-wrapper" style="display: flex; gap: 2rem; justify-content: center; align-items: center; max-width: 100%;">
-                        <img id="modal-image" src="" alt="" class="modal-project-image" style="max-width: 48%; max-height: 250px;">
-                        <img id="modal-image2" src="" alt="" class="modal-project-image" style="display:none; max-width: 48%; max-height: 250px;">
+                    <div class="modal-gallery" id="modal-images-wrapper" data-count="1">
+                        <img id="modal-image" src="" alt="" class="modal-project-image is-active">
+                        <img id="modal-image2" src="" alt="" class="modal-project-image" style="display:none;">
+                        <button type="button" class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Image précédente">&#8249;</button>
+                        <button type="button" class="gallery-nav gallery-next" id="gallery-next" aria-label="Image suivante">&#8250;</button>
+                    </div>
+                    <div class="gallery-dots" id="gallery-dots">
+                        <button type="button" class="gallery-dot is-active" aria-label="Image 1"></button>
+                        <button type="button" class="gallery-dot" aria-label="Image 2"></button>
                     </div>
                     <p class="modal-image-caption" id="modal-image-caption"></p>
                 </div>
